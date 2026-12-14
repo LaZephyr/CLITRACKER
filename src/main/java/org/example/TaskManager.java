@@ -68,6 +68,7 @@ public class TaskManager {
             System.out.print("no task found");
             return;
         }
+        id--;
 
         tasks.remove(id);
         System.out.print("remove success");
@@ -91,11 +92,17 @@ public class TaskManager {
             System.out.println("No tasks available.");
             return;
         }
+        boolean found = true;
 
         for (Task task : tasks) {
-            if (status.equals(status)){
+            if (task.getStatus().equalsIgnoreCase(status)) {
                 task.display();
+                found = true;
             }
+        }
+
+        if (!found) {
+            System.out.println("No tasks found with status: " + status);
         }
     }
 

@@ -12,12 +12,7 @@ public class Main {
         TaskManager taskManager = new TaskManager();
         Scanner scanner = new Scanner(System.in);
 
-        Task t1 = new Task(1, "Buy groceries");
-        Task t2 = new Task(2, "Walk the dog");
-        Task t3 = new Task(3, "Finish Java project");
 
-        // Using Option A (varargs)
-        taskManager.addTasks(t1, t2, t3);
 
         boolean running = true;
         int id;
@@ -80,6 +75,7 @@ public class Main {
                 case "6":
                     System.out.print("Enter Status of task you list : ");
                     status = scanner.nextLine();
+                    taskManager.listTaskByMark(status);
                 break;
 
                 default: System.out.println("Invalid option!");
